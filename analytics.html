@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics & Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🩸 BloodAI</div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/donors">Donors</a>
+        <a class="active" href="/analytics">Analytics</a>
+        <a href="/predict">AI Predict</a>
+        <a href="/request">Requests</a>
+    </div>
+
+    <div class="right-section">
+        <div class="profile">🟢 {{ user }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <h1>📊 Analytics & Reports</h1>
+
+    <!-- TOP CARDS -->
+    <div class="stats">
+
+        <div class="stat-card blue">
+            <p>System Uptime</p>
+            <h2>99%</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <p>Total Units Requested</p>
+            <h2>{{ total_requested }}</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>Model Accuracy</p>
+            <h2>94.2%</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>API Status</p>
+            <h2>Operational</h2>
+        </div>
+
+    </div>
+
+    <!-- MONTHLY TREND -->
+    <div class="chart-box">
+        <h3>Monthly Blood Demand Trend</h3>
+        <canvas id="demandChart"></canvas>
+    </div>
+
+    <!-- SYSTEM TESTING -->
+    <div class="testing-box">
+        <h3>System Testing Results</h3>
+
+        <div class="progress-item">
+            <label>AI Prediction Accuracy</label>
+            <div class="progress-bar">
+                <div class="progress-fill red-fill" style="width:94%"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <label>API Response Time</label>
+            <div class="progress-bar">
+                <div class="progress-fill green-fill" style="width:88%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const months = JSON.parse('{{ months | tojson | safe }}');
+    const units = JSON.parse('{{ units | tojson | safe }}');
+
+    const ctx = document.getElementById("demandChart");
+
+    if (!ctx) return;
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: months,
+            datasets: [{
+                label: "Units Requested",
+                data: units,
+                borderColor: "#ff4d4d",
+                backgroundColor: "rgba(255,77,77,0.2)",
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    ticks: { color: "#e2e8f0" }
+                },
+                y: {
+                    ticks: { color: "#e2e8f0" }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

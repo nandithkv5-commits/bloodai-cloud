@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Blood Demand Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🩸 BloodAI</div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/donors">Donors</a>
+        <a href="/request">Requests</a>
+        <a class="active" href="/predict">AI Predict</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <div class="right-section">
+        <div class="profile">🟢 {{ user }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+<h1>🤖 AI Blood Demand Prediction</h1>
+<p class="subtitle">Random Forest Model — trained on historical data</p>
+
+<div class="predict-layout">
+
+    <!-- LEFT PREDICTOR -->
+    <div class="predict-box">
+        <h3>Demand Predictor</h3>
+
+        <form method="POST">
+
+            <label>Blood Type</label>
+            <select name="blood_type">
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select>
+
+            <label>Season</label>
+            <select name="season">
+                <option>Winter</option>
+                <option>Summer</option>
+                <option>Monsoon</option>
+                <option>Spring</option>
+            </select>
+
+            <label>Day Type</label>
+            <select name="day_type">
+                <option>Weekday</option>
+                <option>Weekend</option>
+            </select>
+
+            <label>Nearby Events</label>
+            <select name="nearby_events">
+                <option>None</option>
+                <option>Festival</option>
+            </select>
+
+            <label>Hospital Capacity %</label>
+            <input type="number" name="hospital_capacity" value="75">
+
+            <button class="btn-request">Run AI Prediction</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="prediction-result">
+            <h2>Predicted Demand: {{ prediction }} units</h2>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT MODEL INFO -->
+    
+
+</div>
+
+</div>
+
+</body>
+</html>

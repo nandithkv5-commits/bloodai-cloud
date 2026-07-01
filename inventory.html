@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🩸 BloodAI</div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a class="active" href="/inventory">Inventory</a>
+        <a href="/donors">Donors</a>
+        <a href="/request">Requests</a>
+        <a href="/predict">AI Predict</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <div class="right-section">
+        <div class="profile">🟢 {{ user }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <h1>📦 Blood Inventory Management</h1>
+    <p class="subtitle">Manage and track all blood unit stocks</p>
+
+    <!-- TOP CARDS -->
+    <div class="stats">
+
+        <div class="stat-card red">
+            <p>Critical Types</p>
+            <h2>{{ critical_count }}</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <p>Expiring Soon</p>
+            <h2>--</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>Units In Stock</p>
+            <h2>{{ total_units }}</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <p>Avg Shelf Life</p>
+            <h2>18d</h2>
+        </div>
+
+    </div>
+
+    <!-- LOWER GRID -->
+    <div class="inventory-layout">
+
+        <!-- LEFT TABLE -->
+        <div class="inventory-table-box">
+            <h3>Detailed Inventory</h3>
+
+            <table class="inventory-table">
+                <tr>
+                    <th>Blood Type</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                    <th>Expiry</th>
+                </tr>
+
+                {% for item in inventory %}
+                <tr>
+                    <td>{{ item.blood_group }}</td>
+                    <td>{{ item.units_available }}</td>
+                    <td>
+                        <span class="status-badge 
+                            {% if item.status == 'OK' %} ok-badge
+                            {% elif item.status == 'LOW' %} low-badge
+                            {% else %} critical-badge
+                            {% endif %}
+                        ">
+                            {{ item.status }}
+                        </span>
+                    </td>
+                    <td>{{ item.expiry_date }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="add-form-box">
+            <h3>➕ Add Blood Units</h3>
+
+            <form action="/add_inventory" method="POST">
+                <label>Blood Type</label>
+                <select name="blood_group" required>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                </select>
+
+                <label>Units to Add</label>
+                <input type="number" name="units_available" required>
+
+                <label>Expiry Date</label>
+                <input type="date" name="expiry_date" required>
+
+                <button type="submit" class="btn-red full-btn">
+                    + Add to Inventory
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

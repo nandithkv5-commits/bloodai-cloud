@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodAI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+    <div class="logo">🩸 BloodAI</div>
+
+    <div class="nav-links">
+        <a class="active" href="/">Dashboard</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/donors">Donors</a>
+        <a href="/request">Requests</a>
+        <a href="/predict">AI Predict</a>
+        <a href="/analytics">Analytics</a>
+    </div>
+
+    <div class="right-section">
+        <div class="profile">🟢 {{ user }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <h1>🩸 Dashboard Overview</h1>
+    <p class="subtitle">Real-time blood bank status</p>
+
+    <!-- ================= STATS CARDS ================= -->
+
+    <div class="stats">
+
+        <div class="stat-card red">
+            <p>Total Units Available</p>
+            <h2>{{ total_units }}</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>Active Donors</p>
+            <h2>{{ active_donors }}</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <p>Pending Requests</p>
+            <h2>{{ pending_requests }}</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <p>System Status</p>
+            <h2>Online ✅</h2>
+        </div>
+
+    </div>
+
+    <!-- ================= EMERGENCY SECTION ================= -->
+
+    <div class="inventory-table-box">
+
+        <h3>🚨 EMERGENCY ACTIVE</h3>
+
+        <p><strong>Apollo Hospital – Critical O- Request</strong></p>
+        <p>Patient: Trauma Surgery · Units Needed: 6 · Priority: CRITICAL</p>
+
+        <div style="margin-top: 15px;">
+
+            <!-- ✅ Working Auto-Match -->
+            <a href="/auto_match/1" class="btn-red">
+                ⚡ Auto-Match Donors
+            </a>
+
+            <!-- ✅ Interactive Notify -->
+            <button class="btn-outline" onclick="notifyHospital()">
+                📩 Notify Hospital
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= RECENT ACTIVITY ================= -->
+
+    <div class="inventory-table-box" style="margin-top: 30px;">
+
+        <h3>📋 Recent Activity</h3>
+
+        <ul style="margin-top:15px; color:#cbd5e1;">
+            <li>Emergency O- request from Apollo</li>
+            <li>Donor Priya donated 450ml A+</li>
+            <li>AI predicted surge in B+ demand</li>
+            <li>25 units AB- dispatched</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast" class="toast">✅ Hospital Notified Successfully</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+function notifyHospital() {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

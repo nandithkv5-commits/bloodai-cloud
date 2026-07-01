@@ -1,0 +1,21 @@
+<h2>Matched Donors</h2>
+
+{% if donors %}
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Contact</th>
+    </tr>
+
+    {% for donor in donors %}
+    <tr>
+        <td>{{ donor.name }}</td>
+        <td>{{ donor.blood_group }}</td>
+        <td>{{ donor.contact }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No matching donors found.</p>
+{% endif %}

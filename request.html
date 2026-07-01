@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Blood Request</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🩸 BloodAI</div>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/donors">Donors</a>
+        <a class="active" href="/request">Requests</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">AI Predict</a>
+    </div>
+
+    <div class="right-section">
+        <div class="profile">🟢 {{ user }}</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <h1>🏥 Hospital Blood Request</h1>
+
+    <!-- REQUEST FORM -->
+    <div class="request-box">
+        <form method="POST">
+
+            <input type="text" name="hospital_name" placeholder="Hospital Name" required>
+
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <input type="number" name="units_required" placeholder="Units Required" required>
+
+            <button type="submit" class="btn-request">
+                Find Matching Donors
+            </button>
+
+        </form>
+    </div>
+
+    <!-- SUGGESTED DONORS -->
+    {% if donors %}
+    <div class="suggested-box">
+        <h2>✅ Suggested Donors</h2>
+
+        <table class="inventory-table">
+            <tr>
+                <th>Name</th>
+                <th>Blood Group</th>
+                <th>Location</th>
+                <th>Contact</th>
+            </tr>
+
+            {% for donor in donors %}
+            <tr>
+                <td>{{ donor.name }}</td>
+                <td>{{ donor.blood_group }}</td>
+                <td>{{ donor.location }}</td>
+                <td>{{ donor.contact }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
